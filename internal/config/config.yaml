@@ -1,0 +1,27 @@
+timezone: Asia/Shanghai
+
+jobs:
+  - name: task-a
+    enabled: true
+    schedule:
+      type: cron
+      expr: "*/1 * * * *"
+    command:
+      root: task-a
+      args:
+        - "task-a"
+        - "--dry-run"
+        - "--limit=5"
+    timeout: 2m
+    singleton: true
+
+  - name: clean_log
+    enabled: true
+    schedule:
+      type: every
+      every: 10m
+    command:
+      root: app
+      args:
+        - log
+        - clean
